@@ -1,0 +1,617 @@
+/* ======== GLOBAL SETTINGS ======== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+
+body {
+    margin: 0;
+    padding: 0;
+    background: url(./rasm/PC\ WALPAPPER.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* 🔥 Bu takrorlanishni o'chiradi */
+    background-attachment: fixed;
+}
+
+
+
+
+/* Yorqin neon binafsha effekt */
+:root {
+    --purple: #b46bff;
+    --purple-light: #d7a4ff;
+    --dark-bg: rgba(8, 0, 20, 0.6);
+    --glass: rgba(20, 0, 40, 0.45);
+}
+
+/* Sahifalar konteyneri */
+.container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Barcha sectionlar */
+.section {
+    display: none;
+    padding: 50px 20px;
+    animation: fade 0.6s ease forwards;
+}
+
+.section.active {
+    display: block;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ======== WELCOME SECTION ======== */
+
+.welcome-section {
+    text-align: center;
+    padding-top: 120px;
+}
+
+.main-title {
+    font-size: 3rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--purple-light);
+    text-shadow: 0 0 20px var(--purple);
+}
+
+.title-line {
+    width: 160px;
+    height: 4px;
+    background: var(--purple);
+    margin: 15px auto 40px;
+    border-radius: 5px;
+    box-shadow: 0 0 15px var(--purple);
+}
+
+.greeting-box {
+    background: var(--glass);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 25px;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 14px;
+    margin: 0 auto 40px;
+    backdrop-filter: blur(6px);
+}
+
+.greeting-input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+}
+
+.btn {
+    background: var(--purple);
+    border: none;
+    padding: 14px 30px;
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: 0.3s;
+    margin-top: 20px;
+    box-shadow: 0 0 10px var(--purple);
+}
+
+.btn:hover {
+    background: var(--purple-light);
+    box-shadow: 0 0 20px var(--purple-light);
+    transform: translateY(-3px);
+}
+
+/* ======== SCHEDULE SECTION ======== */
+
+.section-title {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 10px;
+    color: var(--purple-light);
+}
+
+.schedule-grid {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.day-card {
+    background: var(--glass);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 12px;
+    backdrop-filter: blur(6px);
+    transition: 0.3s;
+}
+
+.day-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 20px rgba(180, 107, 255, 0.4);
+}
+
+.day-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-weight: bold;
+    color: var(--purple-light);
+}
+
+.lesson-item {
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.07);
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+
+.lesson-item.circle {
+    border-left: 3px solid var(--purple);
+}
+
+.circle-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    padding: 3px 7px;
+    background: var(--purple);
+    border-radius: 5px;
+    margin-top: 5px;
+}
+
+/* ======== TASKS SECTION ======== */
+
+.day-selector {
+    display: flex;
+    overflow-x: auto;
+    gap: 10px;
+    padding-bottom: 15px;
+}
+
+.day-btn {
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.day-btn.active {
+    background: var(--purple);
+    box-shadow: 0 0 12px var(--purple);
+}
+
+.day-progress {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+/* Vazifa kartalari */
+
+.tasks-container {
+    margin-top: 30px;
+}
+
+.task-item {
+    background: rgba(255, 255, 255, 0.07);
+    padding: 14px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.task-item:hover {
+    transform: scale(1.02);
+}
+
+.task-item.completed {
+    background: rgba(180, 107, 255, 0.2);
+    box-shadow: 0 0 12px rgba(180, 107, 255, 0.4);
+}
+
+.task-checkbox {
+    width: 20px;
+    height: 20px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.task-item.completed .task-checkbox {
+    background: var(--purple);
+    box-shadow: 0 0 10px var(--purple);
+}
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+}
+
+/* Tugmalar */
+.button-group {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 0 10px;
+    color: #fff;
+    transition: 0.3s;
+}
+
+.btn-secondary:hover {
+    background: var(--purple);
+    box-shadow: 0 0 12px var(--purple);
+}
+
+/* Responsive optimizatsiya */
+@media (max-width: 500px) {
+    .main-title {
+        font-size: 2.3rem;
+    }
+
+    .day-card {
+        padding: 15px;
+    }
+
+    .task-header {
+        flex-direction: column;
+        gap: 6px;
+    }
+}
+
+.routine-input-box {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.routine-list {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.routine-item {
+    background: rgba(255, 255, 255, 0.07);
+    padding: 14px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.routine-item.completed {
+    background: rgba(180, 107, 255, 0.2);
+    box-shadow: 0 0 12px rgba(180, 107, 255, 0.4);
+}
+
+.routine-item button {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.routine-item:hover {
+    transform: scale(1.02);
+}
+
+/* ======== LOCK SCREEN ======== */
+.lock-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(135deg, rgba(26, 0, 51, 0.95) 0%, rgba(45, 0, 77, 0.95) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    cursor: pointer;
+    transition: transform 0.6s ease;
+}
+
+.lock-screen.unlocking {
+    transform: translateY(-100%);
+}
+
+.lock-screen.hidden {
+    display: none;
+}
+
+.lock-clock {
+    font-size: 6rem;
+    font-weight: bold;
+    text-shadow: 0 0 30px var(--purple);
+    margin-bottom: 10px;
+    letter-spacing: 5px;
+    color: white;
+}
+
+.lock-date {
+    font-size: 1.8rem;
+    opacity: 0.9;
+    text-shadow: 0 0 10px var(--purple);
+    color: var(--purple-light);
+}
+
+.lock-hint {
+    position: absolute;
+    bottom: 50px;
+    font-size: 1.1rem;
+    opacity: 0.7;
+    animation: bounce 2s infinite;
+    color: var(--purple-light);
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* ======== PASSWORD SCREEN ======== */
+.password-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.95);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    animation: fadeIn 0.3s ease;
+}
+
+.password-screen.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.password-box {
+    background: var(--glass);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 50px;
+    border-radius: 20px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 40px var(--purple);
+    animation: scaleIn 0.3s ease;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.password-title {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    color: var(--purple-light);
+    text-shadow: 0 0 10px var(--purple);
+}
+
+.password-input {
+    width: 100%;
+    max-width: 300px;
+    padding: 15px;
+    font-size: 1.5rem;
+    text-align: center;
+    border: 2px solid var(--purple);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    outline: none;
+    letter-spacing: 10px;
+    margin-bottom: 20px;
+}
+
+.password-input:focus {
+    border-color: var(--purple-light);
+    box-shadow: 0 0 20px var(--purple);
+}
+
+.password-error {
+    color: #ff4d4d;
+    font-size: 0.9rem;
+    margin-top: 10px;
+    display: none;
+}
+
+.password-error.show {
+    display: block;
+    animation: shake 0.5s;
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-10px);
+    }
+
+    75% {
+        transform: translateX(10px);
+    }
+}
+
+/* ======== ANIME SECTION ======== */
+.anime-input-box {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.anime-list {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 15px;
+}
+
+.anime-item {
+    background: rgba(255, 255, 255, 0.07);
+    padding: 18px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.3s;
+    border-left: 4px solid var(--purple);
+}
+
+.anime-item:hover {
+    transform: translateX(5px);
+    background: rgba(180, 107, 255, 0.15);
+    box-shadow: 0 0 15px rgba(180, 107, 255, 0.3);
+}
+
+.anime-item .anime-name {
+    color: var(--purple-light);
+    font-size: 1rem;
+    flex: 1;
+}
+
+.anime-item button {
+    background: transparent;
+    border: none;
+    color: #ff6b6b;
+    font-size: 1.3rem;
+    cursor: pointer;
+    padding: 5px 10px;
+    transition: 0.3s;
+}
+
+.anime-item button:hover {
+    color: #ff4d4d;
+    transform: scale(1.2);
+}
+
+.anime-count {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    color: var(--purple-light);
+    opacity: 0.8;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .lock-clock {
+        font-size: 4rem;
+    }
+
+    .lock-date {
+        font-size: 1.3rem;
+    }
+
+    .password-box {
+        padding: 30px;
+    }
+
+    .anime-list {
+        grid-template-columns: 1fr;
+    }
+}
+/* === BO'LIMLAR MATNLARINI YANGI RANGGA O'TKAZISH === */
+
+/* 1-bo‘lim (welcome) matnlari */
+.main-title,
+.greeting-box,
+.greeting-box input,
+.greeting-text {
+    color: var(--purple-light) !important;
+}
+
+/* 2-bo‘lim (haftalik jadval) */
+.section-title,
+.day-card,
+.day-card * {
+    color: var(--purple-light) !important;
+}
+
+/* 3-bo‘lim (vazifalar) */
+.day-selector .day-btn,
+.task-item,
+.task-item *,
+.day-progress {
+    color: var(--purple-light) !important;
+}
+
+/* 4-bo‘lim (kundalik tartiblar) */
+.routine-item,
+.routine-item *,
+.routine-input-box input {
+    color: var(--purple-light) !important;
+}

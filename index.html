@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Plan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body> 
+    <!-- LOCK SCREEN - body tagidan keyin darhol qo'shing -->
+    <div class="lock-screen" id="lockScreen" onclick="unlockScreen()">
+        <div class="lock-clock" id="lockClock">00:00:00</div>
+        <div class="lock-date" id="lockDate">Loading...</div>
+        <div class="lock-hint">Bosing yoki Enter tugmasini bosing 👆</div>
+    </div>
+
+    <!-- PASSWORD SCREEN -->
+    <div class="password-screen" id="passwordScreen">
+        <div class="password-box">
+            <h2 class="password-title">🔒 Parolni kiriting</h2>
+            <input type="password" class="password-input" id="passwordInput" placeholder="****" maxlength="4">
+            <div class="password-error" id="passwordError">❌ Parol noto'g'ri!</div>
+            <button class="btn" onclick="checkPassword()">Kirish</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Section 1: Welcome -->
+        <div class="section active welcome-section" id="section1">
+            <div class="welcome-content">
+                <h1 class="main-title">Tolibjon Qadamboyev</h1>
+                <div class="title-line"></div>
+
+                <div class="greeting-box">
+                    <p class="greeting-text">Assalomu alaykum! 👋</p>
+                    <p style="font-size: 1.2rem; color: #e9d5ff;">Bugungi kuningiz qanday o'tyapti?</p>
+                    <input type="text" class="greeting-input" id="greetingInput"
+                        placeholder="Bu yerga javobingizni yozing...">
+                </div>
+
+                <button class="btn" onclick="goToSection(2)">
+                    Dars jadvaliga o'tish
+                    <span>↓</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Section 2: Schedule -->
+        <div class="section schedule-section" id="section2">
+            <h2 class="sec
+            tion-title">
+                <span>📅</span>
+                Haftalik Dars Jadvali
+            </h2>
+            <div class="title-line" style="margin: 0 auto 40px;"></div>
+
+            <div class="schedule-grid" id="scheduleGrid"></div>
+
+            <button class="btn" onclick="goToSection(3)" style="display: block; margin: 0 auto;">
+                Kundalik vazifalarga o'tish
+                <span>↓</span>
+            </button>
+        </div>
+
+        <!-- Section 3: Tasks -->
+        <div class="section tasks-section" id="section3">
+            <h2 class="section-title">
+                <span>✓</span>
+                Kundalik Vazifalar
+            </h2>
+            <div class="title-line" style="margin: 0 auto 40px;"></div>
+
+            <div class="day-selector" id="daySelector"></div>
+
+            <div class="tasks-container" id="tasksContainer"></div>
+
+            <div class="button-group">
+                <button class="btn-secondary" onclick="goToSection(2)">
+                    ← Dars jadvaliga qaytish
+                </button>
+                <button class="btn-secondary" onclick="goToSection(1)">
+                    🏠 Bosh sahifa
+                </button>
+            </div>
+            <button class="btn" onclick="goToSection(4)" style="display: block; margin: 0 auto;">
+                Kundalik tartibga o'tish
+                <span>↓</span>
+            </button>
+
+        </div>
+    </div>
+
+
+    <!-- Section 4: Daily Routine -->
+    <div class="section routine-section" id="section4">
+        <h2 class="section-title">
+            <span>📖</span>
+            Kundalik Tartiblar
+        </h2>
+        <div class="title-line" style="margin: 0 auto 40px;"></div>
+
+        <div class="routine-input-box">
+            <input type="text" id="routineInput" class="greeting-input" placeholder="Yangi kundalik ish qo'shish...">
+            <button class="btn" onclick="addRoutine()">Qo'shish</button>
+        </div>
+
+        <div class="routine-list" id="routineList"></div>
+
+        <div class="button-group">
+            <button class="btn-secondary" onclick="goToSection(3)">
+                ← Kundalik vazifalarga qaytish
+            </button>
+            <button class="btn-secondary" onclick="goToSection(1)">
+                🏠 Bosh sahifa
+            </button>
+            <!-- Section 4 ning oxiriga qo'shish -->
+            <button class="btn" onclick="goToSection(5)" style="display: block; margin: 20px auto 0;">
+                Anime ro'yxatigga o'tish
+                <span>↓</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Section 5: Anime List - section 4 dan keyin qo'shing -->
+    <div class="section anime-section" id="section5">
+        <h2 class="section-title">
+            <span>🎬</span>
+            Ko'rgan Animelarim
+        </h2>
+        <div class="title-line" style="margin: 0 auto 40px;"></div>
+
+        <div class="anime-input-box">
+            <input type="text" id="animeInput" class="greeting-input" placeholder="Yangi anime qo'shish...">
+            <button class="btn" onclick="addAnime()">Qo'shish</button>
+        </div>
+
+        <div class="anime-list" id="animeList"></div>
+
+        <div class="button-group">
+            <button class="btn-secondary" onclick="goToSection(4)">
+                ← Kundalik tartibga qaytish
+            </button>
+            <button class="btn-secondary" onclick="goToSection(1)">
+                🏠 Bosh sahifa
+            </button>
+        </div>
+    </div>
+
+
+    <script src="./main.js"></script>
+</body>
+
+</html>
